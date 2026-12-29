@@ -1,0 +1,55 @@
+:root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#e9efff;background:#03040a}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden}
+button,input{font:inherit}
+button{cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid #9ab8ff;outline-offset:3px}
+#stage{position:fixed;inset:0;background:radial-gradient(ellipse at 65% 45%,#101a35 0%,#050815 40%,#020309 75%)}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.topbar{position:fixed;top:22px;left:26px;right:26px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.brand{display:flex;gap:12px;align-items:center}
+.mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid #6889e8;border-radius:14px;color:#b6caff;font-size:27px;background:#172345;box-shadow:0 0 24px #4267d450}
+.brand strong{font-size:19px;letter-spacing:-.6px}
+small,.eyebrow,.label,label{display:block}
+.brand small,.eyebrow{font-size:10px;letter-spacing:2px;color:#91a8e0;font-weight:700}
+.status{font-size:12px;color:#afc1ed;border:1px solid #273457;background:#0c1325bb;border-radius:24px;padding:8px 12px}
+.status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7ce8d0;box-shadow:0 0 9px #7ce8d0;margin-right:5px}
+.panel,.card,.toolbar{background:#0a1022db;border:1px solid #26365b;backdrop-filter:blur(18px);box-shadow:0 16px 48px #0006}
+.panel{position:fixed;left:26px;top:90px;width:270px;max-height:calc(100dvh - 170px);overflow:auto;border-radius:20px;padding:21px}
+h1{font-size:27px;letter-spacing:-1.2px;margin:8px 0 5px}
+.intro,.card p{color:#a9b8d9;line-height:1.5;font-size:14px;margin:0 0 18px}
+label,.label{font-size:12px;font-weight:650;color:#c4d1ef;margin:14px 0 8px}
+input{width:100%;border:1px solid #34476d;border-radius:10px;background:#080e1e;color:#fff;padding:10px 11px;font-size:13px}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+button{border:1px solid #35476d;background:#121d35;border-radius:10px;padding:8px 12px;font-size:12px}
+button:hover{background:#203254}
+.filters button{padding:6px 9px;border-radius:20px}
+.filters button[aria-pressed=true]{border-color:#89a5ff;background:#263967;color:white}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.divider{height:1px;background:#26365b;margin:17px 0}
+.stats{display:flex;gap:30px}
+.stats strong{font-size:24px;letter-spacing:-1px}
+.stats small,.result small{font-size:11px;color:#9eafd2}
+.results{display:grid;gap:5px}
+#browse{display:none}
+.result{text-align:left;background:#101a30;border-color:#233355;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.result small{margin-top:3px}
+.card{position:fixed;right:26px;bottom:85px;width:min(330px,calc(100vw - 32px));border-radius:18px;padding:22px}
+.card h2{font-size:21px;letter-spacing:-.6px;margin:10px 18px 8px 0}
+.card p{margin:0;overflow-wrap:anywhere}
+.close{position:absolute;right:12px;top:12px;padding:3px 9px;font-size:19px}
+.toolbar{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);border-radius:16px;padding:9px 12px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.hint{font-size:12px;color:#aab9db;padding:0 5px}
+#error{position:fixed;inset:35% 15%;padding:24px;background:#141c32;border-radius:16px;text-align:center}
+@media(max-width:700px){
+ .topbar{top:12px;left:14px;right:14px}.mark{width:34px;height:34px;font-size:21px}.brand strong{font-size:16px}
+ .panel{left:12px;top:auto;bottom:67px;width:calc(100% - 24px);max-height:29dvh;padding:12px 14px;border-radius:14px}
+ h1{font-size:20px;margin:3px 0}.intro,.panel .eyebrow,.panel .divider,.stats,.results,.results-label{display:none}
+ label,.label{margin:6px 0 4px}.filters{gap:4px}.filters button{padding:4px 8px}
+ .toolbar{bottom:10px;padding:6px 8px}.hint{display:none}
+ #browse{display:block;margin-top:7px}
+ .panel.expanded{max-height:50dvh}
+ .panel.expanded .results,.panel.expanded .results-label{display:grid}
+ .card{right:12px;bottom:37dvh;max-height:32dvh;overflow:auto;padding:15px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
