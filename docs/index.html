@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galaxy Brain — Memory Atlas</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}
+  </script>
+</head>
+<body>
+  <main id="stage" aria-label="Interactive galaxy visualization"></main>
+  <header class="topbar">
+    <div class="brand"><span class="mark">✦</span><div><strong>Galaxy Brain</strong><small>MEMORY ATLAS</small></div></div>
+    <span class="status"><i></i> Live scene</span>
+  </header>
+  <aside class="panel" aria-label="Galaxy controls">
+    <div class="eyebrow">EXPLORER / 01</div>
+    <h1>Memory galaxy</h1>
+    <p class="intro">Explore a constellation of conversations and files.</p>
+    <label for="search">Search memories</label>
+    <input id="search" type="search" placeholder="Search title or content…" autocomplete="off">
+    <div class="label">Categories</div>
+    <div id="filters" class="filters"></div>
+    <div class="divider"></div>
+    <div class="stats"><div><strong id="total">0</strong><small>Stars</small></div><div><strong id="visible">0</strong><small>Matching</small></div></div>
+    <div class="divider"></div>
+    <div class="label results-label">Matching memories</div>
+    <div id="results" class="results"></div>
+    <button id="browse" aria-expanded="false" aria-controls="results">Browse matches</button>
+  </aside>
+  <section id="card" class="card" hidden aria-live="polite">
+    <button id="close" class="close" aria-label="Close memory card">×</button>
+    <div id="card-meta" class="eyebrow"></div>
+    <h2 id="card-title"></h2>
+    <p id="card-text"></p>
+  </section>
+  <footer class="toolbar">
+    <span class="hint">Drag to orbit · Scroll or pinch to zoom · Select a star</span>
+    <button id="spin" aria-pressed="true">Pause rotation</button>
+    <button id="reset">Reset view</button>
+  </footer>
+  <div id="error" role="alert" hidden></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

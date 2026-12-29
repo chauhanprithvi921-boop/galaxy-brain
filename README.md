@@ -1,5 +1,11 @@
 # Galaxy Brain
 
+## Public website
+
+Explore the published demo at [Galaxy Brain on GitHub Pages](https://chauhanprithvi921-boop.github.io/galaxy-brain/).
+
+To update the static website after changing the source, run `npm run build` and commit the updated `docs/` folder along with your changes. GitHub Pages publishes the `/docs` folder from `main`. The local development commands below remain available.
+
 A local, interactive 3D memory galaxy built with JavaScript and Three.js. Each of the 12,000 colored stars represents a **sample** prompt or file. The tiny background stars and central glow are decorative.
 
 ## Run locally
