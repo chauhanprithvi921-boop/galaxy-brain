@@ -3,45 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Galaxy Brain — Memory Atlas</title>
-  <link rel="stylesheet" href="/style.css">
+  <meta name="description" content="Explore Galaxy Brain, an interactive 3D knowledge atlas by Prithvi Chauhan. Transform connected stars into a brain, DNA, Earth, a galaxy and a black hole.">
+  <meta name="theme-color" content="#050914">
+  <title>Prithvi Chauhan | Galaxy Brain</title>
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <link rel="stylesheet" href="/landing.css">
   <script type="importmap">
     {"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}
   </script>
 </head>
-<body>
-  <main id="stage" aria-label="Interactive galaxy visualization"></main>
-  <header class="topbar">
-    <div class="brand"><span class="mark">✦</span><div><strong>Galaxy Brain</strong><small>MEMORY ATLAS</small></div></div>
-    <span class="status"><i></i> Live scene</span>
+<body class="landing">
+  <header class="site-header">
+    <a class="site-brand" href="./index.html" aria-label="Prithvi Chauhan, Galaxy Brain home">
+      <img src="./mark.svg" alt="" width="40" height="40">
+      <span><strong>Prithvi Chauhan</strong><small>Galaxy Brain</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="current" href="#overview" aria-current="page">Overview</a>
+      <a href="./atlas.html">3D atlas</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="header-launch" href="./atlas.html">Launch atlas <span aria-hidden="true">↗</span></a>
   </header>
-  <aside class="panel" aria-label="Galaxy controls">
-    <div class="eyebrow">EXPLORER / 01</div>
-    <h1>Memory galaxy</h1>
-    <p class="intro">Explore a constellation of conversations and files.</p>
-    <label for="search">Search memories</label>
-    <input id="search" type="search" placeholder="Search title or content…" autocomplete="off">
-    <div class="label">Categories</div>
-    <div id="filters" class="filters"></div>
-    <div class="divider"></div>
-    <div class="stats"><div><strong id="total">0</strong><small>Stars</small></div><div><strong id="visible">0</strong><small>Matching</small></div></div>
-    <div class="divider"></div>
-    <div class="label results-label">Matching memories</div>
-    <div id="results" class="results"></div>
-    <button id="browse" aria-expanded="false" aria-controls="results">Browse matches</button>
-  </aside>
-  <section id="card" class="card" hidden aria-live="polite">
-    <button id="close" class="close" aria-label="Close memory card">×</button>
-    <div id="card-meta" class="eyebrow"></div>
-    <h2 id="card-title"></h2>
-    <p id="card-text"></p>
-  </section>
-  <footer class="toolbar">
-    <span class="hint">Drag to orbit · Scroll or pinch to zoom · Select a star</span>
-    <button id="spin" aria-pressed="true">Pause rotation</button>
-    <button id="reset">Reset view</button>
-  </footer>
-  <div id="error" role="alert" hidden></div>
-  <script type="module" src="/src/main.js"></script>
+
+  <main>
+    <section class="hero" id="overview" aria-labelledby="hero-title">
+      <div class="hero-art" id="hero-art" aria-hidden="true">
+        <div class="art-fallback"></div>
+        <div class="art-canvas" id="hero-canvas"></div>
+      </div>
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> INTERACTIVE 3D PROJECT</div>
+        <h1 id="hero-title">Galaxy <span>Brain</span></h1>
+        <p class="hero-description">A universe of connected memories. Explore an interactive knowledge atlas that transforms a constellation of stars into five extraordinary forms.</p>
+        <div class="hero-actions">
+          <a class="primary-action" href="./atlas.html">Launch 3D atlas <span aria-hidden="true">↗</span></a>
+          <a class="secondary-action" href="#about">Explore the project <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-detail"><span class="detail-dot"></span> Built by <strong>Prithvi Chauhan</strong></div>
+      </div>
+      <div class="form-indicator" aria-live="off">
+        <div class="indicator-top"><span class="detail-dot"></span> LIVE FORM <span id="form-number">01 / 05</span></div>
+        <strong id="hero-form">Brain</strong>
+        <div class="form-dots" id="hero-forms" aria-label="Preview a form"></div>
+      </div>
+      <a class="scroll-cue" href="#about"><span aria-hidden="true">↓</span> Discover the project</a>
+    </section>
+
+    <section class="about-section" id="about" aria-labelledby="about-title">
+      <div class="section-heading">
+        <div class="eyebrow"><span class="eyebrow-line"></span> ABOUT THE PROJECT</div>
+        <h2 id="about-title">One constellation, many forms.</h2>
+        <p>Galaxy Brain turns a knowledge graph into a real-time 3D experience. Explore the same connected stars from different perspectives.</p>
+      </div>
+      <div class="feature-grid">
+        <article><span class="feature-number">01</span><h3>Connected memories</h3><p>Stars represent sample conversations and prompts. Strings show how the memories are connected.</p></article>
+        <article><span class="feature-number">02</span><h3>Continuous morphs</h3><p>Follow the same particles as they move through a rotating disk into a brain, DNA, Earth, galaxy or black hole.</p></article>
+        <article><span class="feature-number">03</span><h3>Explore in 3D</h3><p>Orbit the scene, search topics and select stars to open their memory cards in your browser.</p></article>
+      </div>
+      <a class="primary-action" href="./atlas.html">Enter the atlas <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <footer class="site-footer"><span>Prithvi Chauhan · Galaxy Brain</span><a href="#overview">Back to top ↑</a></footer>
+  <script type="module" src="/src/landing.js"></script>
 </body>
 </html>

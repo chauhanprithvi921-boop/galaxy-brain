@@ -14,17 +14,24 @@ async function copy(from, to) {
 }
 
 await fs.mkdir(out, { recursive: true });
-let html = await fs.readFile(path.join(root, 'index.html'), 'utf8');
 // Relative paths also work under the repository name in a Pages URL.
-html = html
-  .replace('/node_modules/three/build/three.module.js', './vendor/three/three.module.js')
-  .replace('/node_modules/three/examples/jsm/', './vendor/three/addons/')
-  .replace('href="/style.css"', 'href="./style.css"')
-  .replace('src="/src/main.js"', 'src="./src/main.js"');
-await fs.writeFile(path.join(out, 'index.html'), html);
+for (const page of ['index.html', 'atlas.html']) {
+  let html = await fs.readFile(path.join(root, page), 'utf8');
+  html = html
+    .replace('/node_modules/three/build/three.module.js', './vendor/three/three.module.js')
+    .replace('/node_modules/three/examples/jsm/', './vendor/three/addons/')
+    .replace('href="/style.css"', 'href="./style.css"')
+    .replace('href="/landing.css"', 'href="./landing.css"')
+    .replace('src="/src/main.js"', 'src="./src/main.js"')
+    .replace('src="/src/landing.js"', 'src="./src/landing.js"');
+  await fs.writeFile(path.join(out, page), html);
+}
 await fs.writeFile(path.join(out, '.nojekyll'), '');
+await fs.writeFile(path.join(out, 'atlas-data.json'), '{"mode":"sample"}');
 await copy(path.join(root, 'style.css'), 'style.css');
-for (const file of ['main.js', 'galaxy.js', 'data.js']) {
+await copy(path.join(root, 'landing.css'), 'landing.css');
+await copy(path.join(root, 'mark.svg'), 'mark.svg');
+for (const file of ['main.js', 'landing.js', 'galaxy.js', 'data.js', 'shapes.js', 'atlas-layout.js', 'theme.js']) {
   await copy(path.join(root, 'src', file), 'src/' + file);
 }
 for (const file of ['three.module.js', 'three.core.js']) {

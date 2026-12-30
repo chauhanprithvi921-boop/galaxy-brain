@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the interactive Galaxy Brain knowledge atlas by Prithvi Chauhan.">
+  <title>3D Atlas | Prithvi Chauhan · Galaxy Brain</title>
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="importmap">
+    {"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <main id="stage" aria-label="Interactive knowledge graph"></main>
+  <div id="map-labels" aria-label="Topic neighborhoods"></div>
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="Prithvi Chauhan, Galaxy Brain home"><span class="mark">✦</span><div><strong>Galaxy Brain</strong><small>PRITHVI CHAUHAN · ATLAS</small></div></a>
+    <span class="status"><i></i><span id="source-status">Local atlas</span></span>
+  </header>
+  <nav class="forms" aria-label="Visualization forms"><div id="form-buttons"></div></nav>
+  <aside class="panel" aria-label="Explore your archive">
+    <div class="eyebrow">PERSONAL KNOWLEDGE GRAPH</div>
+    <h1>Knowledge atlas</h1>
+    <p class="intro">Explore the topics and conversations behind your stars.</p>
+    <div class="stats">
+      <div><strong id="chat-count">0</strong><small>Chats</small></div>
+      <div><strong id="star-count">0</strong><small>Memories</small></div>
+      <div><strong id="topic-count">0</strong><small>Niches</small></div>
+    </div>
+    <label for="search">Search your archive</label>
+    <input id="search" type="search" placeholder="Topics, prompts, responses…" autocomplete="off">
+    <div class="tabs" role="group" aria-label="Browse">
+      <button id="topic-tab" aria-pressed="true">Niches</button>
+      <button id="memory-tab" aria-pressed="false">Memories</button>
+    </div>
+    <div class="list-heading"><span id="list-title">Topic neighborhoods</span><button id="clear-filter" hidden>Clear filter</button></div>
+    <div id="topic-list" class="topic-list"></div>
+    <div id="results" class="results" hidden></div>
+    <button id="more" hidden>Load more memories</button>
+  </aside>
+  <section id="card" class="card" hidden aria-live="polite">
+    <button id="close" class="close" aria-label="Close memory details">×</button>
+    <div id="card-meta" class="eyebrow"></div>
+    <h2 id="card-title"></h2>
+    <div id="card-tags" class="tags"></div>
+    <div id="card-body"></div>
+  </section>
+  <div id="scene-note" class="scene-note">
+    <span id="form-index" class="eyebrow"></span>
+    <strong id="form-name"></strong>
+    <span id="form-description"></span>
+  </div>
+  <footer class="toolbar">
+    <span class="hint">Drag to orbit · Scroll to zoom · Select a star</span>
+    <button id="spin" aria-pressed="true">Pause drift</button>
+    <button id="links" aria-pressed="true">Links on</button>
+    <button id="tour" aria-pressed="false">Cinematic tour</button>
+    <button id="reset">Reset view</button>
+  </footer>
+  <div id="error" role="alert" hidden></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
