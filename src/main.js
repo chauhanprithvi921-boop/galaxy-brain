@@ -15,6 +15,10 @@ try {
 const { records, edges } = atlas;
 const topics = atlas.topics.map((topic, i) => ({ ...topic, color: topicTone(i) }));
 const personal = atlas.mode === 'personal';
+if (!personal) {
+  document.querySelector('label[for="search"]').textContent = 'Search sample memories';
+  document.querySelector('.intro').textContent = 'Explore the sample topics and conversations behind the stars.';
+}
 const forms = [
   { id: 'knowledge', label: 'Niches', description: 'Blue neighborhoods group related conversations and their prompts.' },
   ...shapeForms

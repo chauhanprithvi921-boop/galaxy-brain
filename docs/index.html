@@ -3,68 +3,62 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore Galaxy Brain, an interactive 3D knowledge atlas by Prithvi Chauhan. Transform connected stars into a brain, DNA, Earth, a galaxy and a black hole.">
-  <meta name="theme-color" content="#050914">
-  <title>Prithvi Chauhan | Galaxy Brain</title>
+  <meta name="description" content="Explore the interactive Galaxy Brain knowledge atlas by Prithvi Chauhan.">
+  <title>3D Atlas | Prithvi Chauhan · Galaxy Brain</title>
   <link rel="icon" type="image/svg+xml" href="./mark.svg">
-  <link rel="stylesheet" href="./landing.css">
+  <link rel="stylesheet" href="./style.css">
   <script type="importmap">
     {"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}
   </script>
 </head>
-<body class="landing">
-  <header class="site-header">
-    <a class="site-brand" href="./index.html" aria-label="Prithvi Chauhan, Galaxy Brain home">
-      <img src="./mark.svg" alt="" width="40" height="40">
-      <span><strong>Prithvi Chauhan</strong><small>Galaxy Brain</small></span>
-    </a>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a class="current" href="#overview" aria-current="page">Overview</a>
-      <a href="./atlas.html">3D atlas</a>
-      <a href="#about">About</a>
-    </nav>
-    <a class="header-launch" href="./atlas.html">Launch atlas <span aria-hidden="true">↗</span></a>
+<body>
+  <main id="stage" aria-label="Interactive knowledge graph"></main>
+  <div id="map-labels" aria-label="Topic neighborhoods"></div>
+  <header class="topbar">
+    <a class="brand" href="./home.html" aria-label="About Prithvi Chauhan and Galaxy Brain"><span class="mark">✦</span><div><strong>Galaxy Brain</strong><small>PRITHVI CHAUHAN · ATLAS</small></div></a>
+    <span class="status"><i></i><span id="source-status">Local atlas</span></span>
   </header>
-
-  <main>
-    <section class="hero" id="overview" aria-labelledby="hero-title">
-      <div class="hero-art" id="hero-art" aria-hidden="true">
-        <div class="art-fallback"></div>
-        <div class="art-canvas" id="hero-canvas"></div>
-      </div>
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-line"></span> INTERACTIVE 3D PROJECT</div>
-        <h1 id="hero-title">Galaxy <span>Brain</span></h1>
-        <p class="hero-description">A universe of connected memories. Explore an interactive knowledge atlas that transforms a constellation of stars into five extraordinary forms.</p>
-        <div class="hero-actions">
-          <a class="primary-action" href="./atlas.html">Launch 3D atlas <span aria-hidden="true">↗</span></a>
-          <a class="secondary-action" href="#about">Explore the project <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="hero-detail"><span class="detail-dot"></span> Built by <strong>Prithvi Chauhan</strong></div>
-      </div>
-      <div class="form-indicator" aria-live="off">
-        <div class="indicator-top"><span class="detail-dot"></span> LIVE FORM <span id="form-number">01 / 05</span></div>
-        <strong id="hero-form">Brain</strong>
-        <div class="form-dots" id="hero-forms" aria-label="Preview a form"></div>
-      </div>
-      <a class="scroll-cue" href="#about"><span aria-hidden="true">↓</span> Discover the project</a>
-    </section>
-
-    <section class="about-section" id="about" aria-labelledby="about-title">
-      <div class="section-heading">
-        <div class="eyebrow"><span class="eyebrow-line"></span> ABOUT THE PROJECT</div>
-        <h2 id="about-title">One constellation, many forms.</h2>
-        <p>Galaxy Brain turns a knowledge graph into a real-time 3D experience. Explore the same connected stars from different perspectives.</p>
-      </div>
-      <div class="feature-grid">
-        <article><span class="feature-number">01</span><h3>Connected memories</h3><p>Stars represent sample conversations and prompts. Strings show how the memories are connected.</p></article>
-        <article><span class="feature-number">02</span><h3>Continuous morphs</h3><p>Follow the same particles as they move through a rotating disk into a brain, DNA, Earth, galaxy or black hole.</p></article>
-        <article><span class="feature-number">03</span><h3>Explore in 3D</h3><p>Orbit the scene, search topics and select stars to open their memory cards in your browser.</p></article>
-      </div>
-      <a class="primary-action" href="./atlas.html">Enter the atlas <span aria-hidden="true">↗</span></a>
-    </section>
-  </main>
-  <footer class="site-footer"><span>Prithvi Chauhan · Galaxy Brain</span><a href="#overview">Back to top ↑</a></footer>
-  <script type="module" src="./src/landing.js"></script>
+  <nav class="forms" aria-label="Visualization forms"><div id="form-buttons"></div></nav>
+  <aside class="panel" aria-label="Explore your archive">
+    <div class="eyebrow">PERSONAL KNOWLEDGE GRAPH</div>
+    <h1>Knowledge atlas</h1>
+    <p class="intro">Explore the topics and conversations behind your stars.</p>
+    <div class="stats">
+      <div><strong id="chat-count">0</strong><small>Chats</small></div>
+      <div><strong id="star-count">0</strong><small>Memories</small></div>
+      <div><strong id="topic-count">0</strong><small>Niches</small></div>
+    </div>
+    <label for="search">Search your archive</label>
+    <input id="search" type="search" placeholder="Topics, prompts, responses…" autocomplete="off">
+    <div class="tabs" role="group" aria-label="Browse">
+      <button id="topic-tab" aria-pressed="true">Niches</button>
+      <button id="memory-tab" aria-pressed="false">Memories</button>
+    </div>
+    <div class="list-heading"><span id="list-title">Topic neighborhoods</span><button id="clear-filter" hidden>Clear filter</button></div>
+    <div id="topic-list" class="topic-list"></div>
+    <div id="results" class="results" hidden></div>
+    <button id="more" hidden>Load more memories</button>
+  </aside>
+  <section id="card" class="card" hidden aria-live="polite">
+    <button id="close" class="close" aria-label="Close memory details">×</button>
+    <div id="card-meta" class="eyebrow"></div>
+    <h2 id="card-title"></h2>
+    <div id="card-tags" class="tags"></div>
+    <div id="card-body"></div>
+  </section>
+  <div id="scene-note" class="scene-note">
+    <span id="form-index" class="eyebrow"></span>
+    <strong id="form-name"></strong>
+    <span id="form-description"></span>
+  </div>
+  <footer class="toolbar">
+    <span class="hint">Drag to orbit · Scroll to zoom · Select a star</span>
+    <button id="spin" aria-pressed="true">Pause drift</button>
+    <button id="links" aria-pressed="true">Links on</button>
+    <button id="tour" aria-pressed="false">Cinematic tour</button>
+    <button id="reset">Reset view</button>
+  </footer>
+  <div id="error" role="alert" hidden></div>
+  <script type="module" src="./src/main.js"></script>
 </body>
 </html>

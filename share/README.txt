@@ -9,7 +9,7 @@ GALAXY BRAIN — PORTABLE ATLAS
 4. Open http://127.0.0.1:3000 in Chrome or another browser with WebGL enabled.
 5. Keep the terminal open while using the atlas. Press Ctrl+C to stop.
 
-Select Launch 3D atlas on the home page. Choose a form at the top or select Cinematic tour. Drag to orbit, scroll
+Choose a form at the top or select Cinematic tour. Drag to orbit, scroll
 to zoom, and select a star or a search result to open its card.
 
 This package contains fictional examples unless its sender deliberately

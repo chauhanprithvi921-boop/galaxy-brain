@@ -13,7 +13,7 @@ npm start
 
 Open [http://127.0.0.1:3000](http://127.0.0.1:3000). Keep the terminal open while using the atlas. Press Ctrl+C to stop the server. If the server is already running, open the address directly. To use another port, set `$env:PORT = 3001` before `npm start` and open the matching address.
 
-The home page introduces the project with a live 3D preview. Choose **Launch 3D atlas** to open the full explorer. The local explorer loads your imported data when available.
+The home page opens the interactive atlas directly. Select the **Galaxy Brain** brand to visit the introduction. The local explorer loads your imported data when available. The public site uses fictional examples.
 
 ## Use the atlas
 
@@ -50,8 +50,9 @@ The extra background dust is decorative and cannot be opened as a memory. The bl
 
 | File | Purpose |
 | --- | --- |
-| `index.html`, `landing.css`, `src/landing.js` | Branded home page and live preview |
-| `atlas.html`, `style.css` | Atlas interface and responsive styling |
+| `index.html`, `style.css` | Atlas interface and responsive styling |
+| `home.html`, `landing.css`, `src/landing.js` | Project introduction and live preview |
+| `atlas.html` | Redirect for older atlas links |
 | `src/main.js` | Controls, search, cards and scene animation |
 | `src/galaxy.js` | Point shaders, strings, trails and background |
 | `src/shapes.js` | Procedural shape coordinates |

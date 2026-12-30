@@ -15,7 +15,7 @@ async function copy(from, to) {
 
 await fs.mkdir(out, { recursive: true });
 // Relative paths also work under the repository name in a Pages URL.
-for (const page of ['index.html', 'atlas.html']) {
+for (const page of ['index.html', 'atlas.html', 'home.html']) {
   let html = await fs.readFile(path.join(root, page), 'utf8');
   html = html
     .replace('/node_modules/three/build/three.module.js', './vendor/three/three.module.js')
