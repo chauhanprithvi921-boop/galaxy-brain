@@ -339,7 +339,7 @@ export function createBackdrop() {
   for (let i = 0; i < 9; i++) {
     const cloud = new THREE.Sprite(new THREE.SpriteMaterial({
       map: texture, color: i % 3 ? 0x8bbcff : 0xadd5ff,
-      transparent: true, opacity: 0.07 + random() * 0.06,
+      transparent: true, opacity: 0.27 + random() * 0.17,
       blending: THREE.AdditiveBlending, depthWrite: false
     }));
     cloud.position.set((random() - 0.5) * 25, (random() - 0.5) * 14, -8 - random() * 10);
